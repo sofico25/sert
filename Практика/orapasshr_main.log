@@ -1,0 +1,84 @@
+
+Error starting at line : 86 in command -
+DROP USER hr CASCADE
+Error report -
+ORA-01918: пользователь 'HR' не существует
+
+https://docs.oracle.com/error-help/db/ora-01918/01918. 00000 -  "user '%s' does not exist"
+*Cause:    The specified user did not exist in the system.
+*Action:   Verify the user name is correct by querying ALL_USERS view.
+*Params:   1) Name
+
+Error starting at line : 95 in command -
+CREATE USER hr IDENTIFIED BY &pass
+Error report -
+ORA-00922: отсутствует или неверна опция
+
+https://docs.oracle.com/error-help/db/ora-00922/00922. 00000 -  "missing or invalid option"
+*Cause:    An invalid option was specified in defining a column or
+           storage clause. The valid option in specifying a column was NOT
+           NULL to specify that the column cannot contain any NULL
+           values. Only constraints may follow the datatype. Specifying a
+           maximum length on a DATE or LONG datatype also causes this
+           error.
+*Action:   Correct the syntax. Remove the erroneous option or
+           length specification from the column or storage specification.
+
+Error starting at line : 97 in command -
+ALTER USER hr DEFAULT TABLESPACE &tbs
+              QUOTA UNLIMITED ON &tbs
+Error report -
+ORA-01918: пользователь 'HR' не существует
+
+https://docs.oracle.com/error-help/db/ora-01918/01918. 00000 -  "user '%s' does not exist"
+*Cause:    The specified user did not exist in the system.
+*Action:   Verify the user name is correct by querying ALL_USERS view.
+*Params:   1) Name
+
+Error starting at line : 100 in command -
+ALTER USER hr TEMPORARY TABLESPACE &ttbs
+Error report -
+ORA-01918: пользователь 'HR' не существует
+
+https://docs.oracle.com/error-help/db/ora-01918/01918. 00000 -  "user '%s' does not exist"
+*Cause:    The specified user did not exist in the system.
+*Action:   Verify the user name is correct by querying ALL_USERS view.
+*Params:   1) Name
+
+Error starting at line : 102 in command -
+GRANT CREATE SESSION, CREATE VIEW, ALTER SESSION, CREATE SEQUENCE TO hr
+Error report -
+ORA-01917: пользователь или роль 'HR' не существует
+
+https://docs.oracle.com/error-help/db/ora-01917/01917. 00000 -  "user or role '%s' does not exist"
+*Cause:    A user or role by that name did not exist.
+*Action:   Re-specify the name.
+
+Error starting at line : 103 in command -
+GRANT CREATE SYNONYM, CREATE DATABASE LINK, RESOURCE , UNLIMITED TABLESPACE TO hr
+Error report -
+ORA-01917: пользователь или роль 'HR' не существует
+
+https://docs.oracle.com/error-help/db/ora-01917/01917. 00000 -  "user or role '%s' does not exist"
+*Cause:    A user or role by that name did not exist.
+*Action:   Re-specify the name.
+Error starting at line : 109 in command -
+  connect ...
+Error report -
+Connection Failed
+Connection failed
+  USER          = sys
+  URL           = jdbc:oracle:thin:@$ORACLE_HOME/demo/schema/log/
+  Error Message = ORA-12263: Сбой при получении доступа к tnsnames.ora в каталоге, настроенном в качестве администратора TNS: C:\app\Root\product\21c\dbhomeXE\network\admin. Файл не существует или недоступен.
+https://docs.oracle.com/error-help/db/ora-12263/
+Commit
+SP2-0640: Not connected
+Error starting at line : 116 in command -
+  connect ...
+Error report -
+Connection Failed
+Connection failed
+  USER          = hr
+  URL           = jdbc:oracle:thin:@$ORACLE_HOME/demo/schema/log/
+  Error Message = ORA-12263: Сбой при получении доступа к tnsnames.ora в каталоге, настроенном в качестве администратора TNS: C:\app\Root\product\21c\dbhomeXE\network\admin. Файл не существует или недоступен.
+https://docs.oracle.com/error-help/db/ora-12263/
